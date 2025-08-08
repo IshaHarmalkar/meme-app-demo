@@ -1,84 +1,80 @@
 <template>
   <q-layout view="lHh Lpr lFf">
-    <q-header elevated>
-      <q-toolbar>
-        <q-btn flat dense round icon="menu" aria-label="Menu" @click="toggleLeftDrawer" />
-
-        <q-toolbar-title> Quasar App </q-toolbar-title>
-
-        <div>Quasar v{{ $q.version }}</div>
-      </q-toolbar>
-    </q-header>
-
-    <q-drawer v-model="leftDrawerOpen" show-if-above bordered>
+    <q-drawer v-model="leftDrawerOpen" side="left" bordered class="bg-primary text-white">
       <q-list>
-        <q-item-label header> Essential Links </q-item-label>
-
-        <EssentialLink v-for="link in linksList" :key="link.title" v-bind="link" />
+        <q-item v-for="link in linksList" :key="link.name" clickable :to="link.path">
+          <q-item-section>{{ link.name }}</q-item-section>
+        </q-item>
       </q-list>
     </q-drawer>
+
+    <q-header class="bg-primary">
+      <q-toolbar>
+        <!-- Menuicon on smaller screens -->
+        <q-btn flat dense round icon="menu" class="xs" @click="toggleLeftDrawer" />
+
+        <q-toolbar-title class="">
+          <span> Meme Treasure</span>
+        </q-toolbar-title>
+
+        <!-- header links -->
+        <div class="q-gutter-sm orientation-landscape">
+          <q-btn
+            v-for="link in linksList"
+            :key="link.name"
+            :to="link.path"
+            flat
+            class="text-white"
+            :label="link.name"
+          />
+        </div>
+
+        <!-- Profile -->
+        <!-- <div>
+          <q-avatar class="cursor pointer q-ml-md">
+            <q-icon name="account_circle" size="28px" />
+          </q-avatar>
+        </div> -->
+      </q-toolbar>
+    </q-header>
 
     <q-page-container>
       <router-view />
     </q-page-container>
+
+    <q-footer class="text-white text-center q-pa-sm q-mma-none">
+      <div class="text-caption">© 2025 Meme Treasure • All Rights Reserved</div>
+    </q-footer>
   </q-layout>
 </template>
 
 <script>
-import { defineComponent, ref } from 'vue'
-import EssentialLink from 'components/EssentialLink.vue'
+import { defineComponent } from 'vue'
 
 const linksList = [
   {
-    title: 'Docs',
-    caption: 'quasar.dev',
-    icon: 'school',
-    link: 'https://quasar.dev',
+    name: 'Home',
+    path: '/home',
   },
   {
-    title: 'Github',
-    caption: 'github.com/quasarframework',
-    icon: 'code',
-    link: 'https://github.com/quasarframework',
+    name: 'About',
+    path: '/about',
   },
+  // {
+  //   name: 'Tags',
+  //   path: '/tags',
+  // },
+
   {
-    title: 'Discord Chat Channel',
-    caption: 'chat.quasar.dev',
-    icon: 'chat',
-    link: 'https://chat.quasar.dev',
-  },
-  {
-    title: 'Forum',
-    caption: 'forum.quasar.dev',
-    icon: 'record_voice_over',
-    link: 'https://forum.quasar.dev',
-  },
-  {
-    title: 'Twitter',
-    caption: '@quasarframework',
-    icon: 'rss_feed',
-    link: 'https://twitter.quasar.dev',
-  },
-  {
-    title: 'Facebook',
-    caption: '@QuasarFramework',
-    icon: 'public',
-    link: 'https://facebook.quasar.dev',
-  },
-  {
-    title: 'Quasar Awesome',
-    caption: 'Community Quasar projects',
-    icon: 'favorite',
-    link: 'https://awesome.quasar.dev',
+    name: 'Privacy',
+    path: '/privacy',
   },
 ]
 
 export default defineComponent({
   name: 'MainLayout',
 
-  components: {
-    EssentialLink,
-  },
+  components: {},
 
   data() {
     return {
